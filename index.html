@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ramadhan Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#125F60">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ramadhan">
+<style>
+:root{--bg:#FBF8F1;--sf:#fff;--tx:#2B3A38;--mu:#6B7C7A;--tl:#125F60;--hd:#125F60;--on:#125F60;--gd:#CFA55A;--sg:#E1ECEB;--ln:#E4E0D4;--or:#B85A12;--am:#8A6D1F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1C;--sf:#162828;--tx:#E6EFEE;--mu:#9AADAB;--tl:#6FC0BD;--hd:#125F60;--on:#1B7F7C;--gd:#D9B56A;--sg:#1D3636;--ln:#264040;--or:#E0924F;--am:#D9B56A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1C1C;--sf:#162828;--tx:#E6EFEE;--mu:#9AADAB;--tl:#6FC0BD;--hd:#125F60;--on:#1B7F7C;--gd:#D9B56A;--sg:#1D3636;--ln:#264040;--or:#E0924F;--am:#D9B56A;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+.w{max-width:560px;margin:0 auto;padding:14px 16px 100px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lg{width:38px;height:38px;border-radius:50%;background:var(--hd);color:#F3E7C3;display:grid;place-items:center;font-weight:700;font-size:20px}
+.hd b{display:block;font-size:17px;line-height:1.2}.hd small{color:var(--mu)}
+.dn{display:flex;align-items:center;justify-content:space-between;background:var(--hd);color:#fff;border-radius:18px;padding:8px}
+.dn button{width:46px;height:46px;border:0;border-radius:14px;background:rgba(255,255,255,.15);color:#fff;font-size:26px}
+.dn div{text-align:center}.dn b{display:block;font-size:20px}.dn small{color:#F3E7C3}
+.pg{height:8px;background:var(--sg);border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.pg i{display:block;height:100%;background:var(--gd);border-radius:8px}
+.sm{color:var(--mu);font-size:14px;margin:0 0 6px}
+h3{font-size:14px;font-weight:700;color:var(--am);margin:18px 0 8px}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 14px;margin-bottom:6px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;text-align:left}
+.bx{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--gd);display:grid;place-items:center;color:#fff;font-weight:700}
+.row.on{background:var(--sg);border-color:var(--on)}.row.on .bx{background:var(--on);border-color:var(--on)}
+.dt{color:var(--gd)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.cd small{display:block;color:var(--am);font-size:13px;font-weight:700}
+.cd b{display:block;font-size:24px;color:var(--tl);margin:2px 0}.cd span{font-size:13px;color:var(--mu)}
+.it{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.it>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.it>div:first-child span+span{font-size:13px;font-weight:600;text-align:right}
+.bar{height:6px;background:var(--sg);border-radius:6px;margin:7px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--on)}
+.t{color:var(--tl)}.a{color:var(--am)}.o{color:var(--or)}.g{color:var(--gd)}.m{color:var(--mu)}
+select,input{width:100%;padding:13px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
+.jg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.jg button{aspect-ratio:1;border:1px solid var(--ln);border-radius:10px;background:var(--sf);font-weight:600}
+.jg .on{background:var(--on);color:#fff;border-color:var(--on)}
+.bt{display:block;width:100%;min-height:48px;border:1px solid var(--or);border-radius:12px;background:none;color:var(--or);font-weight:600;margin-top:10px}
+.nv{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nv button{flex:1;min-height:48px;border:0;background:none;font-size:14px;color:var(--mu);border-radius:12px}
+.nv .on{color:var(--tl);font-weight:700;background:var(--sg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.bt.ok{background:var(--hd);color:#fff;border-color:var(--hd)}.o{color:var(--or)}
+details{margin-bottom:6px}summary{min-height:44px;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app" class="w"></div>
+<script src="kode.js"></script>
+<script>
+const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const GR=[["Dini hari",[["Qiyamul Lail"],["Sahur"]]],["Sepanjang hari",[["Puasa Ramadhan",1]]],["Pagi",[["Sholat Subuh",1],["Dzikir Pagi"],["Sedekah Pagi"],["Sholat Dhuha"],["Tilawah Al-Qur’an",1]]],["Siang",[["Sholat Dzuhur",1],["Baca buku atau kajian"]]],["Sore",[["Sholat Ashar",1],["Dzikir Petang"],["Berbagi takjil"]]],["Malam",[["Sholat Maghrib",1],["Sholat Isya",1],["Sholat Tarawih",1],["Sholat Witir"],["Muhasabah dan syukur"],["I’tikaf 10 malam terakhir"]]]];
+const A=[];GR.forEach(g=>g[1].forEach(a=>A.push({n:a[0],c:!!a[1],g:g[0],t:30})));
+const IT=A.length-1;A[IT].t=10;
+const SU="Al-Fatihah:7,Al-Baqarah:286,Ali 'Imran:200,An-Nisa':176,Al-Ma'idah:120,Al-An'am:165,Al-A'raf:206,Al-Anfal:75,At-Taubah:129,Yunus:109,Hud:123,Yusuf:111,Ar-Ra'd:43,Ibrahim:52,Al-Hijr:99,An-Nahl:128,Al-Isra':111,Al-Kahf:110,Maryam:98,Ta Ha:135,Al-Anbiya':112,Al-Hajj:78,Al-Mu'minun:118,An-Nur:64,Al-Furqan:77,Asy-Syu'ara':227,An-Naml:93,Al-Qasas:88,Al-'Ankabut:69,Ar-Rum:60,Luqman:34,As-Sajdah:30,Al-Ahzab:73,Saba':54,Fatir:45,Ya Sin:83,As-Saffat:182,Sad:88,Az-Zumar:75,Gafir:85,Fussilat:54,Asy-Syura:53,Az-Zukhruf:89,Ad-Dukhan:59,Al-Jasiyah:37,Al-Ahqaf:35,Muhammad:38,Al-Fath:29,Al-Hujurat:18,Qaf:45,Az-Zariyat:60,At-Tur:49,An-Najm:62,Al-Qamar:55,Ar-Rahman:78,Al-Waqi'ah:96,Al-Hadid:29,Al-Mujadilah:22,Al-Hasyr:24,Al-Mumtahanah:13,As-Saff:14,Al-Jumu'ah:11,Al-Munafiqun:11,At-Tagabun:18,At-Talaq:12,At-Tahrim:12,Al-Mulk:30,Al-Qalam:52,Al-Haqqah:52,Al-Ma'arij:44,Nuh:28,Al-Jinn:28,Al-Muzzammil:20,Al-Muddassir:56,Al-Qiyamah:40,Al-Insan:31,Al-Mursalat:50,An-Naba':40,An-Nazi'at:46,'Abasa:42,At-Takwir:29,Al-Infitar:19,Al-Mutaffifin:36,Al-Insyiqaq:25,Al-Buruj:22,At-Tariq:17,Al-A'la:19,Al-Gasyiyah:26,Al-Fajr:30,Al-Balad:20,Asy-Syams:15,Al-Lail:21,Ad-Duha:11,Al-Insyirah:8,At-Tin:8,Al-'Alaq:19,Al-Qadr:5,Al-Bayyinah:8,Az-Zalzalah:8,Al-'Adiyat:11,Al-Qari'ah:11,At-Takasur:8,Al-'Asr:3,Al-Humazah:9,Al-Fil:5,Quraisy:4,Al-Ma'un:7,Al-Kausar:3,Al-Kafirun:6,An-Nasr:3,Al-Lahab:5,Al-Ikhlas:4,Al-Falaq:5,An-Nas:6".split(",").map((s,i)=>{const p=s.split(":");return{n:(i+1)+". "+p[0],a:+p[1]}});
+const K="rihlah-ramadhan-v1";
+let S={start:"2027-02-08",min:5,ck:{},juz:{},sur:"",ay:"",tab:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({start:S.start,min:S.min,ck:S.ck,juz:S.juz,sur:S.sur,ay:S.ay,tab:S.tab,bk:S.bk}))}catch(e){}};
+const D0=()=>new Date(S.start+"T00:00:00");
+const raw=()=>Math.round((new Date().setHours(0,0,0,0)-D0())/864e5)+1;
+const dstr=d=>{const x=D0();x.setDate(x.getDate()+d-1);return x.getDate()+" "+MON[x.getMonth()]};
+const has=(d,i)=>!!S.ck[d+":"+i];
+const cnt=d=>A.reduce((s,_,i)=>s+(has(d,i)?1:0),0);
+const tot=i=>{let s=0;for(let d=1;d<=30;d++)s+=has(d,i)?1:0;return s};
+const nAct=d=>A.length-(d>=21?0:1);
+const juzN=()=>Object.keys(S.juz).filter(k=>S.juz[k]).length;
+S.cur=Math.max(1,Math.min(30,raw()));S.rst=0;
+function streak(){const r=raw(),st=[0];let run=0,best=0;
+ for(let d=1;d<=30;d++){run=cnt(d)>=S.min?run+1:0;st[d]=run;best=Math.max(best,run)}
+ const now=r<1?0:r>30?st[30]:(cnt(r)>=S.min?st[r]:(r>1?st[r-1]:0));return{now,best}}
+function jalur(i,e,t){const r=raw();
+ if(r<1)return["Belum mulai","m"];if(e>=t)return["✓ Tercapai","g"];if(r>30)return["Belum tercapai","m"];
+ const p=i===IT?Math.max(0,Math.min(r-1,30)-20)/10:Math.min(r-1,30)/30,x=t*p;
+ return e>=x*.9?["Sesuai jalur","t"]:e>=x*.6?["Sedikit tertinggal","a"]:["Perlu dikejar","o"]}
+function vToday(){const d=S.cur,c=cnt(d),n=nAct(d),r=raw();
+ let h=`<div class="dn"><button onclick="go(-1)" aria-label="Hari sebelumnya">‹</button><div><b>Hari ke-${d}</b><small>${dstr(d)}${d===r?", hari ini":""}</small></div><button onclick="go(1)" aria-label="Hari berikutnya">›</button></div>`;
+ h+=`<div class="pg"><i style="width:${c/n*100}%"></i></div><p class="sm">${c} dari ${n} ibadah selesai. Beruntun ${streak().now} hari.</p>`;
+ let lg="";
+ A.forEach((a,i)=>{if(i===IT&&d<21)return;
+  if(a.g!==lg){h+=`<h3>${a.g}</h3>`;lg=a.g}
+  h+=`<button class="row${has(d,i)?" on":""}" onclick="tg(${d},${i})" aria-pressed="${has(d,i)}"><span class="bx">${has(d,i)?"✓":""}</span><span>${a.c?'<span class="dt">● </span>':""}${a.n}</span></button>`});
+ return h+`<p class="sm" style="margin-top:12px"><span class="dt">●</span> menandai ibadah inti. I’tikaf aktif mulai hari ke-21.</p>`}
+function vDash(){const s=streak(),r=raw();
+ const rs=A.map((a,i)=>({n:a.n,t:a.t,e:tot(i),i,c:a.c}));rs.push({n:"Khatam Al-Qur’an (juz)",t:30,e:juzN(),i:-1,c:false,k:1});
+ const pr=x=>Math.min(1,x.e/x.t),av=l=>l.length?Math.round(l.reduce((q,x)=>q+pr(x),0)/l.length*100)+"%":"-";
+ const hi=r>=1&&r<=30?cnt(r)+" / "+nAct(r):"-";
+ let h=`<div class="cards"><div class="cd"><small>Progres total</small><b>${av(rs)}</b><span>Inti ${av(rs.filter(x=>x.c))}, tambahan ${av(rs.filter(x=>!x.c&&!x.k))}</span></div>
+ <div class="cd"><small>Hari beruntun</small><b>${s.now} hari</b><span>rekor ${s.best} hari</span></div>
+ <div class="cd"><small>Hari Ramadhan</small><b>${Math.max(0,Math.min(30,r))} / 30</b><span>hari berjalan</span></div>
+ <div class="cd"><small>Hari ini</small><b>${hi}</b><span>ibadah selesai</span></div></div><h3>Target dan capaian</h3>`;
+ rs.forEach(x=>{const j=jalur(x.i,x.e,x.t);
+  h+=`<div class="it"><div><span>${x.c?'<span class="dt">● </span>':""}${x.n}</span><span class="${j[1]}">${j[0]}</span></div><div class="bar"><i style="width:${pr(x)*100}%"></i></div><span class="sm">${x.e} dari ${x.t} ${x.k?"juz":"hari"}</span></div>`});
+ return h}
+function vTil(){const sel=SU.find(x=>x.n===S.sur),j=juzN();
+ let h=`<h3>Posisi terakhir tilawah</h3><select aria-label="Surah" onchange="S.sur=this.value;save();render()"><option value="">Pilih surah</option>`+SU.map(x=>`<option${x.n===S.sur?" selected":""}>${x.n}</option>`).join("")+`</select>`;
+ h+=`<input type="number" inputmode="numeric" min="1" placeholder="Nomor ayat" aria-label="Nomor ayat" value="${S.ay}" onchange="S.ay=this.value;save();render()" style="margin-top:8px">`;
+ if(sel&&S.ay)h+=`<p class="sm" style="margin-top:6px">${+S.ay>sel.a?"Melebihi jumlah ayat surah ini.":"dari "+sel.a+" ayat"}</p>`;
+ h+=`<h3>Khatam 30 juz: ${j} dari 30</h3><div class="pg"><i style="width:${j/30*100}%"></i></div><div class="jg">`;
+ for(let k=1;k<=30;k++)h+=`<button class="${S.juz[k]?"on":""}" onclick="tj(${k})" aria-pressed="${!!S.juz[k]}">${k}</button>`;
+ return h+`</div><p class="sm" style="margin-top:10px">Cicil saja: sekitar 4 halaman setelah tiap sholat fardhu. Tandai juz hanya bila benar-benar selesai.</p>`}
+function vSet(){const m=S.msg?`<p class="sm o" role="status">${S.msg}</p>`:"";S.msg="";
+ const ins=dp?`<button class="bt ok" onclick="inst()">Pasang aplikasi di layar utama</button>`:`<p class="sm">Android (Chrome): menu ⋮ lalu Tambahkan ke layar utama. iPhone (Safari): ikon Bagikan lalu Tambah ke Layar Utama.</p>`;
+ return m+`<h3>Tanggal 1 Ramadhan</h3><input type="date" aria-label="Tanggal 1 Ramadhan" value="${S.start}" onchange="if(this.value){S.start=this.value;S.cur=Math.max(1,Math.min(30,raw()));save();render()}">
+ <p class="sm" style="margin-top:6px">Perkiraan 8 Februari 2027. Sesuaikan dengan ketetapan pemerintah atau Organisasi Kemasyarakatan Islam yang kamu ikuti.</p>
+ <h3>Minimal ibadah per hari</h3><input type="number" inputmode="numeric" min="1" max="19" aria-label="Minimal ibadah per hari" value="${S.min}" onchange="S.min=Math.max(1,Math.min(19,+this.value||5));save();render()">
+ <p class="sm" style="margin-top:6px">Sebuah hari dihitung beruntun bila jumlah ibadahnya mencapai angka ini.</p>
+ <h3>Cadangan data</h3><p class="sm">Terakhir dicadangkan: ${S.bk||"belum pernah"}. Simpan cadangan secara berkala, terutama sebelum mengganti HP atau membersihkan data peramban.</p>
+ <button class="bt ok" onclick="bkp()">Unduh cadangan</button>
+ <button class="bt ok" onclick="document.getElementById('imp').click()">Pulihkan dari file (menggantikan data sekarang)</button>
+ <input id="imp" type="file" accept=".json,application/json" hidden onchange="imp(this)">
+ <button class="bt" onclick="cpy()">Salin cadangan sebagai teks</button>
+ <h3>Pasang di HP</h3>${ins}
+ <h3>Bantuan dan privasi</h3>
+ <details><summary>Cara memakai</summary><p class="sm">Di tab Hari Ini, ketuk ibadah yang sudah dikerjakan; pakai ‹ › untuk hari lain. Dashboard menampilkan progres dan status jalur. Tab Tilawah mencatat surah, ayat, dan juz.</p></details>
+ <details><summary>Privasi dan hak penggunaan</summary><p class="sm">Catatan ibadahmu tidak dikirim ke server mana pun; semuanya tersimpan di peramban perangkat ini. Kode akses hanya dicek di perangkatmu. Untuk penggunaan pribadi dan keluarga. Dilarang membagikan ulang atau menjual kembali tanpa persetujuan. © Rihlah Harian.</p></details>
+ <h3>Data</h3><button class="bt" onclick="rs()">${S.rst?"Ketuk sekali lagi untuk menghapus semua data":"Hapus semua data"}</button>`}
+const V=[vToday,vDash,vTil,vSet],N=["Hari ini","Dashboard","Tilawah","Atur"];
+function render(){const y=scrollY;
+ $.innerHTML=`<div class="hd"><div class="lg" aria-hidden="true">☾</div><div><b>Ramadhan Planner</b><small>Rihlah Harian</small></div></div>`+V[S.tab]()+`<nav class="nv">`+N.map((n,i)=>`<button class="${i===S.tab?"on":""}" onclick="S.tab=${i};S.rst=0;save();render();scrollTo(0,0)">${n}</button>`).join("")+`</nav>`;
+ scrollTo(0,y)}
+const $=document.getElementById("app");
+function go(n){S.cur=Math.max(1,Math.min(30,S.cur+n));render()}
+function tg(d,i){const k=d+":"+i;if(S.ck[k])delete S.ck[k];else S.ck[k]=1;save();render()}
+function tj(k){if(S.juz[k])delete S.juz[k];else S.juz[k]=1;save();render()}
+function rs(){if(S.rst){S.ck={};S.juz={};S.sur="";S.ay="";S.rst=0}else S.rst=1;save();render()}
+const KD=typeof KODE!=="undefined"?KODE:[],UK="rihlah-akses-v1";
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const unlocked=()=>{try{return KD.includes(localStorage.getItem(UK))}catch(e){return false}};
+function gate(msg){$.innerHTML=`<div class="hd"><div class="lg" aria-hidden="true">☾</div><div><b>Ramadhan Planner</b><small>Rihlah Harian</small></div></div><h3>Masukkan kode akses</h3><p class="sm">Kode ada di pesan pembelianmu. Cukup dimasukkan sekali di perangkat ini.</p><input id="kd" placeholder="Contoh: RIHLAH-AB12-CD34" autocapitalize="characters" autocomplete="off" aria-label="Kode akses"><button class="bt ok" onclick="cek()">Buka aplikasi</button><p class="sm o" role="status">${msg||""}</p>`}
+async function cek(){const v=document.getElementById("kd").value.trim().toUpperCase().replace(/\s+/g,"");
+ if(!KD.length)return gate("Kode akses belum disiapkan oleh penjual.");
+ try{const x=await sha(v);if(KD.includes(x)){localStorage.setItem(UK,x);render()}else gate("Kode tidak cocok. Periksa lagi penulisannya.")}catch(e){gate("Peramban ini belum bisa mengecek kode. Coba Chrome atau Safari terbaru.")}}
+const snap=()=>JSON.stringify({app:"rihlah-ramadhan",v:1,start:S.start,min:S.min,ck:S.ck,juz:S.juz,sur:S.sur,ay:S.ay});
+function bkp(){const d=new Date().toISOString().slice(0,10),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="cadangan-ramadhan-planner-"+d+".json";document.body.appendChild(a);a.click();a.remove();S.bk=d;S.msg="Cadangan diunduh. Simpan filenya di tempat yang aman.";save();render()}
+function restore(t){try{const o=JSON.parse(t);if(o.app!=="rihlah-ramadhan"||typeof o.ck!=="object")throw 0;S.start=o.start||S.start;S.min=o.min||5;S.ck=o.ck;S.juz=o.juz||{};S.sur=o.sur||"";S.ay=o.ay||"";S.cur=Math.max(1,Math.min(30,raw()));S.msg="Data berhasil dipulihkan.";save();render()}catch(e){S.msg="File tidak dikenali. Pakai file cadangan dari aplikasi ini.";render()}}
+function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(f)}
+function cpy(){navigator.clipboard.writeText(snap()).then(()=>{S.msg="Teks cadangan disalin. Tempel ke catatan untuk menyimpannya.";render()},()=>{S.msg="Gagal menyalin. Gunakan Unduh cadangan.";render()})}
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(S.tab===3)render()});
+function inst(){if(dp){dp.prompt();dp=null;render()}}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+unlocked()?render():gate();
+</script>
+</body>
+</html>
