@@ -55,6 +55,35 @@ select,input{width:100%;padding:13px;border:1px solid var(--ln);border-radius:12
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
 .bt.ok{background:var(--hd);color:#fff;border-color:var(--hd)}.o{color:var(--or)}
 details{margin-bottom:6px}summary{min-height:44px;padding:10px 0;font-weight:600}
+textarea{width:100%;min-height:130px;padding:13px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font:inherit;resize:vertical}
+.chip{display:inline-block;min-height:40px;padding:8px 18px;border:0;border-radius:22px;background:var(--sg);color:var(--tl);font-weight:700;margin:0 6px 6px 0}.chip.a{background:var(--on);color:#fff}.chip.s{min-height:36px;padding:6px 14px}
+.gr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.gr small{display:block;color:var(--mu);font-size:14px}.gr b{display:block;font-size:22px;line-height:1.25}.gr em{display:block;font-style:normal;color:var(--mu);font-size:14px;margin-top:2px}.pc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pc .chip{margin:0}
+a.bt{display:grid;place-items:center;text-decoration:none}
+.rm{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;margin-bottom:6px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;font-size:15px}.rm input[type=time]{width:112px;flex:none;padding:9px}
+.sw{position:relative;display:inline-block;width:52px;height:30px;flex:none}.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;z-index:1}.sw span{position:absolute;inset:0;background:var(--ln);border-radius:30px;transition:.2s}.sw span:before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--on)}.sw input:checked+span:before{transform:translateX(22px)}
+.nv button{font-size:13px;padding:0 2px}
+#ts{position:fixed;left:12px;right:12px;max-width:536px;margin:0 auto;top:calc(12px + env(safe-area-inset-top,0px));z-index:9;background:var(--hd);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(-160%);transition:transform .3s;font-size:15px}#ts.show{transform:none}
+@font-face{font-family:PF;font-weight:700;font-display:swap;src:url(fonts/playfair-700.woff2) format("woff2")}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(fonts/dm-400.woff2) format("woff2")}
+@font-face{font-family:DM;font-weight:500;font-display:swap;src:url(fonts/dm-500.woff2) format("woff2")}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(fonts/dm-700.woff2) format("woff2")}
+body{font-family:DM,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}.pf{font-family:PF,Georgia,serif;font-weight:700}
+.ph-h{font-size:20px;font-weight:700;margin:2px 0 14px}.hd .chip{flex:none}
+.ring{border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--k) 0)}.ring b{border-radius:50%;display:grid;place-items:center;background:var(--i);font-weight:700}
+.band{display:flex;align-items:center;gap:14px;background:var(--hd);color:#fff;border-radius:18px;padding:12px 12px 12px 14px;margin:2px 0 12px}
+.ar{display:flex;gap:6px}.ar button{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}.card small{display:block;color:var(--mu);font-size:13px}.card b{display:block;font-size:22px;color:var(--tl)}.card span{font-size:13px;color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dots{line-height:0;margin-top:8px}.dot{display:inline-block;width:22px;height:22px;border-radius:50%;margin:3px;border:2px solid var(--gd)}.dot.f{background:var(--on);border-color:var(--on)}.dot.n{background:var(--gd)}.dot.x{border-color:var(--ln)}
+.tc{background:var(--hd);color:#fff;border-radius:18px;padding:16px;margin-bottom:10px}.tc small{opacity:.8;font-size:13px}
+.jg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.jg button{aspect-ratio:1;border:1.5px solid var(--on);border-radius:12px;background:transparent;font-weight:700;color:var(--tl)}.jg .on{background:var(--on);color:#fff}
+.pr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;margin-bottom:6px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}.pr.on{border-color:var(--on)}.pr b{display:block;font-size:15px}.pr small{display:block;color:var(--mu);font-size:12.5px}
+.bub{background:#DCF2E4;color:#1D3B2C;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bub{background:#1F3A2E;color:#D6EFE0}}
+.gt{text-align:center;padding-top:36px}.kdi{text-align:center;font-weight:700;letter-spacing:2px;font-size:20px;color:var(--tl)}.hl{display:block;margin-top:44px;color:var(--tl);font-weight:700;text-decoration:none}
+.pc{flex-wrap:nowrap;flex:none}.gr>div:first-child{flex:1;min-width:0}
+.card .ring b{display:grid;place-items:center}
+.rm input[type=time]{width:134px;padding:9px 8px}
 </style>
 </head>
 <body>
@@ -66,10 +95,13 @@ const GR=[["Dini hari",[["Qiyamul Lail"],["Sahur"]]],["Sepanjang hari",[["Puasa 
 const A=[];GR.forEach(g=>g[1].forEach(a=>A.push({n:a[0],c:!!a[1],g:g[0],t:30})));
 const IT=A.length-1;A[IT].t=10;
 const SU="Al-Fatihah:7,Al-Baqarah:286,Ali 'Imran:200,An-Nisa':176,Al-Ma'idah:120,Al-An'am:165,Al-A'raf:206,Al-Anfal:75,At-Taubah:129,Yunus:109,Hud:123,Yusuf:111,Ar-Ra'd:43,Ibrahim:52,Al-Hijr:99,An-Nahl:128,Al-Isra':111,Al-Kahf:110,Maryam:98,Ta Ha:135,Al-Anbiya':112,Al-Hajj:78,Al-Mu'minun:118,An-Nur:64,Al-Furqan:77,Asy-Syu'ara':227,An-Naml:93,Al-Qasas:88,Al-'Ankabut:69,Ar-Rum:60,Luqman:34,As-Sajdah:30,Al-Ahzab:73,Saba':54,Fatir:45,Ya Sin:83,As-Saffat:182,Sad:88,Az-Zumar:75,Gafir:85,Fussilat:54,Asy-Syura:53,Az-Zukhruf:89,Ad-Dukhan:59,Al-Jasiyah:37,Al-Ahqaf:35,Muhammad:38,Al-Fath:29,Al-Hujurat:18,Qaf:45,Az-Zariyat:60,At-Tur:49,An-Najm:62,Al-Qamar:55,Ar-Rahman:78,Al-Waqi'ah:96,Al-Hadid:29,Al-Mujadilah:22,Al-Hasyr:24,Al-Mumtahanah:13,As-Saff:14,Al-Jumu'ah:11,Al-Munafiqun:11,At-Tagabun:18,At-Talaq:12,At-Tahrim:12,Al-Mulk:30,Al-Qalam:52,Al-Haqqah:52,Al-Ma'arij:44,Nuh:28,Al-Jinn:28,Al-Muzzammil:20,Al-Muddassir:56,Al-Qiyamah:40,Al-Insan:31,Al-Mursalat:50,An-Naba':40,An-Nazi'at:46,'Abasa:42,At-Takwir:29,Al-Infitar:19,Al-Mutaffifin:36,Al-Insyiqaq:25,Al-Buruj:22,At-Tariq:17,Al-A'la:19,Al-Gasyiyah:26,Al-Fajr:30,Al-Balad:20,Asy-Syams:15,Al-Lail:21,Ad-Duha:11,Al-Insyirah:8,At-Tin:8,Al-'Alaq:19,Al-Qadr:5,Al-Bayyinah:8,Az-Zalzalah:8,Al-'Adiyat:11,Al-Qari'ah:11,At-Takasur:8,Al-'Asr:3,Al-Humazah:9,Al-Fil:5,Quraisy:4,Al-Ma'un:7,Al-Kausar:3,Al-Kafirun:6,An-Nasr:3,Al-Lahab:5,Al-Ikhlas:4,Al-Falaq:5,An-Nas:6".split(",").map((s,i)=>{const p=s.split(":");return{n:(i+1)+". "+p[0],a:+p[1]}});
-const K="rihlah-ramadhan-v1";
-let S={start:"2027-02-08",min:5,ck:{},juz:{},sur:"",ay:"",tab:0};
-try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify({start:S.start,min:S.min,ck:S.ck,juz:S.juz,sur:S.sur,ay:S.ay,tab:S.tab,bk:S.bk}))}catch(e){}};
+const K="rihlah-ramadhan-v1",K2="rihlah-ramadhan-v2",PF=["n","min","ck","juz","sur","ay","jr"];
+let S={start:"2027-02-08",min:5,ck:{},juz:{},sur:"",ay:"",tab:0,n:"",jr:{},fl:0},ST={act:"p1",ps:{}};
+try{const o=JSON.parse(localStorage.getItem(K2)||"null");
+ if(o&&o.ps){ST=o;Object.assign(S,{start:o.start||S.start,tab:o.tab||0,bk:o.bk,fl:o.fl||0},ST.ps[ST.act]||{})}
+ else{const v=JSON.parse(localStorage.getItem(K)||"null");if(v)Object.assign(S,v)}}catch(e){}
+if(!ST.ps[ST.act])ST.ps[ST.act]={};
+const save=()=>{try{ST.ps[ST.act]=Object.fromEntries(PF.map(k=>[k,S[k]]));ST.start=S.start;ST.tab=S.tab;ST.bk=S.bk;ST.fl=S.fl;localStorage.setItem(K2,JSON.stringify(ST))}catch(e){}};
 const D0=()=>new Date(S.start+"T00:00:00");
 const raw=()=>Math.round((new Date().setHours(0,0,0,0)-D0())/864e5)+1;
 const dstr=d=>{const x=D0();x.setDate(x.getDate()+d-1);return x.getDate()+" "+MON[x.getMonth()]};
@@ -86,72 +118,127 @@ function jalur(i,e,t){const r=raw();
  if(r<1)return["Belum mulai","m"];if(e>=t)return["✓ Tercapai","g"];if(r>30)return["Belum tercapai","m"];
  const p=i===IT?Math.max(0,Math.min(r-1,30)-20)/10:Math.min(r-1,30)/30,x=t*p;
  return e>=x*.9?["Sesuai jalur","t"]:e>=x*.6?["Sedikit tertinggal","a"]:["Perlu dikejar","o"]}
-function vToday(){const d=S.cur,c=cnt(d),n=nAct(d),r=raw();
- let h=`<div class="dn"><button onclick="go(-1)" aria-label="Hari sebelumnya">‹</button><div><b>Hari ke-${d}</b><small>${dstr(d)}${d===r?", hari ini":""}</small></div><button onclick="go(1)" aria-label="Hari berikutnya">›</button></div>`;
- h+=`<div class="pg"><i style="width:${c/n*100}%"></i></div><p class="sm">${c} dari ${n} ibadah selesai. Beruntun ${streak().now} hari.</p>`;
- let lg="";
- A.forEach((a,i)=>{if(i===IT&&d<21)return;
-  if(a.g!==lg){h+=`<h3>${a.g}</h3>`;lg=a.g}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GRT=["Semoga hari ini penuh berkah.","Pelan-pelan saja, yang penting istiqomah.","Setiap catatan kecil itu berarti.","Semoga Allah mudahkan ibadahmu hari ini.","Selangkah demi selangkah, kita lanjutkan."];
+const ids=()=>Object.keys(ST.ps),pn=id=>((id===ST.act?S.n:(ST.ps[id]||{}).n)||"Profil "+(ids().indexOf(id)+1));
+const BLANK=()=>({n:"",min:5,ck:{},juz:{},sur:"",ay:"",jr:{}});
+const load=id=>{Object.assign(S,BLANK(),ST.ps[id]||{});ST.act=id;S.cur=Math.max(1,Math.min(30,raw()));S.rst=0;S.rdp=0};
+function sw(id){save();load(id);save();render()}
+function np(){if(ids().length>=6){S.msg="Maksimal 6 profil.";return render()}save();const id="p"+Date.now().toString(36);ST.ps[id]={};load(id);S.tab=0;save();render()}
+function rmp(){if(ids().length<2)return;if(!S.rdp){S.rdp=1;return render()}delete ST.ps[ST.act];load(ids()[0]);save();render()}
+function sn(){const v=document.getElementById("nm").value.trim();if(v){S.n=v;save();render()}}
+function dn(d,r){return `<div class="dn"><button onclick="go(-1)" aria-label="Hari sebelumnya">‹</button><div><b>Hari ke-${d}</b><small>${dstr(d)}${d===r?", hari ini":""}</small></div><button onclick="go(1)" aria-label="Hari berikutnya">›</button></div>`}
+const ring=(p,z,t,c,k,i,cl)=>`<div class="ring" style="width:${z}px;height:${z}px;--c:${c};--p:${p};--k:${k};--i:${i}"><b class="${cl||""}" style="width:${z-14}px;height:${z-14}px;font-size:${z>80?22:15}px">${t}</b></div>`;
+function vToday(){const d=S.cur,r=raw();
+ const set=A.map((a,i)=>i).filter(i=>!(i===IT&&d<21)&&(!S.fl||A[i].c)),c=set.filter(i=>has(d,i)).length,n=set.length;
+ let h=`<div class="gr"><div><small>Assalamu’alaikum</small><b>${S.n?esc(S.n):"Sahabat Ramadhan"}</b><em>${GRT[d%5]}</em></div>`+(ids().length>1?`<div class="pc">`+ids().map(id=>`<button class="chip s${id===ST.act?" a":""}" onclick="sw('${id}')" aria-label="Profil ${esc(pn(id))}">${esc(pn(id).slice(0,1).toUpperCase())}</button>`).join("")+`</div>`:"")+`</div>`;
+ if(!S.n)h+=`<div class="card"><small>Salam kenal</small><input id="nm" type="text" maxlength="24" placeholder="Siapa namamu?" aria-label="Namamu" style="margin:8px 0"><button class="bt ok" style="margin-top:0" onclick="sn()">Simpan nama</button></div>`;
+ h+=`<div class="band">${ring(n?c/n*100:0,66,c+"/"+n,"#CFA55A","rgba(255,255,255,.28)","var(--hd)")}<div style="flex:1;min-width:0"><div class="pf" style="font-size:22px">Hari ke-${d}</div><div style="font-size:13px;opacity:.9">${dstr(d)}${d===r?", hari ini":""} · beruntun ${streak().now} hari</div></div><div class="ar"><button onclick="go(-1)" aria-label="Hari sebelumnya">‹</button><button onclick="go(1)" aria-label="Hari berikutnya">›</button></div></div>`;
+ h+=`<div style="margin:0 0 6px"><button class="chip${S.fl?"":" a"}" onclick="S.fl=0;save();render()">Semua</button><button class="chip${S.fl?" a":""}" onclick="S.fl=1;save();render()">Inti saja</button></div>`;
+ let lg="";set.forEach(i=>{const a=A[i];if(a.g!==lg){h+=`<h3>${a.g}</h3>`;lg=a.g}
   h+=`<button class="row${has(d,i)?" on":""}" onclick="tg(${d},${i})" aria-pressed="${has(d,i)}"><span class="bx">${has(d,i)?"✓":""}</span><span>${a.c?'<span class="dt">● </span>':""}${a.n}</span></button>`});
  return h+`<p class="sm" style="margin-top:12px"><span class="dt">●</span> menandai ibadah inti. I’tikaf aktif mulai hari ke-21.</p>`}
+function vJr(){const d=S.cur,j=S.jr[d]||{},nj=Object.keys(S.jr).filter(k=>((S.jr[k].s||"")+(S.jr[k].m||"")).trim()).length;
+ return dn(d,raw())+`<p class="sm" style="margin-top:12px">Catatan ini hanya tersimpan di perangkatmu. ${nj} dari 30 hari sudah terisi.</p>
+ <h3>Syukur hari ini</h3><textarea aria-label="Syukur hari ini" placeholder="Tiga hal yang kusyukuri hari ini…" oninput="jw('s',this.value)">${esc(j.s)}</textarea>
+ <h3>Muhasabah</h3><textarea aria-label="Muhasabah" placeholder="Apa yang sudah baik hari ini? Apa yang ingin kuperbaiki besok?" oninput="jw('m',this.value)">${esc(j.m)}</textarea>`}
+function jw(k,v){const o=S.jr[S.cur]||(S.jr[S.cur]={});o[k]=v;save()}
 function vDash(){const s=streak(),r=raw();
  const rs=A.map((a,i)=>({n:a.n,t:a.t,e:tot(i),i,c:a.c}));rs.push({n:"Khatam Al-Qur’an (juz)",t:30,e:juzN(),i:-1,c:false,k:1});
- const pr=x=>Math.min(1,x.e/x.t),av=l=>l.length?Math.round(l.reduce((q,x)=>q+pr(x),0)/l.length*100)+"%":"-";
- const hi=r>=1&&r<=30?cnt(r)+" / "+nAct(r):"-";
- let h=`<div class="cards"><div class="cd"><small>Progres total</small><b>${av(rs)}</b><span>Inti ${av(rs.filter(x=>x.c))}, tambahan ${av(rs.filter(x=>!x.c&&!x.k))}</span></div>
- <div class="cd"><small>Hari beruntun</small><b>${s.now} hari</b><span>rekor ${s.best} hari</span></div>
- <div class="cd"><small>Hari Ramadhan</small><b>${Math.max(0,Math.min(30,r))} / 30</b><span>hari berjalan</span></div>
- <div class="cd"><small>Hari ini</small><b>${hi}</b><span>ibadah selesai</span></div></div><h3>Target dan capaian</h3>`;
+ const pr=x=>Math.min(1,x.e/x.t),av=l=>l.length?Math.round(l.reduce((q,x)=>q+pr(x),0)/l.length*100):0;
+ const T=av(rs),hi=r>=1&&r<=30?cnt(r)+" / "+nAct(r):"-";let dots="";
+ for(let d=1;d<=30;d++)dots+=`<i class="dot${d===r?" n":d<r?(cnt(d)>=S.min?" f":" x"):""}"></i>`;
+ let h=`<div class="ph-h">Progres</div><div class="card" style="display:flex;align-items:center;gap:16px">${ring(T,92,T+"%","var(--on)","var(--sg)","var(--sf)","t")}<div><small>Progres total</small><div style="font-size:14px;margin-top:4px">Inti ${av(rs.filter(x=>x.c))}% · Tambahan ${av(rs.filter(x=>!x.c&&!x.k))}%</div></div></div>
+ <div class="two"><div class="card"><small>Beruntun</small><b>${s.now} hari</b><span>rekor ${s.best} hari</span></div><div class="card"><small>Hari ini</small><b>${hi}</b><span>ibadah selesai</span></div></div>
+ <div class="card"><small>30 hari Ramadhan</small><div class="dots">${dots}</div></div><h3>Target dan capaian</h3>`;
  rs.forEach(x=>{const j=jalur(x.i,x.e,x.t);
   h+=`<div class="it"><div><span>${x.c?'<span class="dt">● </span>':""}${x.n}</span><span class="${j[1]}">${j[0]}</span></div><div class="bar"><i style="width:${pr(x)*100}%"></i></div><span class="sm">${x.e} dari ${x.t} ${x.k?"juz":"hari"}</span></div>`});
  return h}
-function vTil(){const sel=SU.find(x=>x.n===S.sur),j=juzN();
- let h=`<h3>Posisi terakhir tilawah</h3><select aria-label="Surah" onchange="S.sur=this.value;save();render()"><option value="">Pilih surah</option>`+SU.map(x=>`<option${x.n===S.sur?" selected":""}>${x.n}</option>`).join("")+`</select>`;
- h+=`<input type="number" inputmode="numeric" min="1" placeholder="Nomor ayat" aria-label="Nomor ayat" value="${S.ay}" onchange="S.ay=this.value;save();render()" style="margin-top:8px">`;
- if(sel&&S.ay)h+=`<p class="sm" style="margin-top:6px">${+S.ay>sel.a?"Melebihi jumlah ayat surah ini.":"dari "+sel.a+" ayat"}</p>`;
- h+=`<h3>Khatam 30 juz: ${j} dari 30</h3><div class="pg"><i style="width:${j/30*100}%"></i></div><div class="jg">`;
+function vTil(){const sel=SU.find(x=>x.n===S.sur),j=juzN(),ed=S.te||!S.sur,ay=+S.ay||0;
+ let h=`<div class="ph-h">Tilawah</div><div class="tc"><small>Terakhir dibaca</small><div class="pf" style="font-size:32px;margin:2px 0">${sel?esc(sel.n.replace(/^\d+\.\s*/,"")):"Belum dipilih"}</div><div>${sel&&ay?"Ayat "+ay+" dari "+sel.a:"Pilih surah dan nomor ayat"}</div><div class="pg" style="background:rgba(255,255,255,.25);margin:10px 0 0"><i style="width:${sel&&ay?Math.min(100,ay/sel.a*100):0}%"></i></div></div>
+ <button class="bt ok" style="background:var(--sg);color:var(--tl);border-color:var(--sg)" onclick="S.te=!S.te;render()">${S.sur?(S.te?"Tutup":"Ubah posisi"):"Pilih posisi"}</button>`;
+ if(ed){h+=`<div class="card" style="margin-top:10px"><select aria-label="Surah" onchange="S.sur=this.value;save();render()"><option value="">Pilih surah</option>`+SU.map(x=>`<option${x.n===S.sur?" selected":""}>${x.n}</option>`).join("")+`</select><input type="number" inputmode="numeric" min="1" placeholder="Nomor ayat" aria-label="Nomor ayat" value="${esc(S.ay)}" onchange="S.ay=this.value;save();render()" style="margin-top:8px">`;
+  if(sel&&S.ay)h+=`<p class="sm" style="margin:6px 0 0">${ay>sel.a?"Melebihi jumlah ayat surah ini.":"dari "+sel.a+" ayat"}</p>`;h+=`</div>`}
+ h+=`<div class="card" style="margin-top:12px"><small>Khatam ${j} dari 30 juz</small><div class="jg">`;
  for(let k=1;k<=30;k++)h+=`<button class="${S.juz[k]?"on":""}" onclick="tj(${k})" aria-pressed="${!!S.juz[k]}">${k}</button>`;
- return h+`</div><p class="sm" style="margin-top:10px">Cicil saja: sekitar 4 halaman setelah tiap sholat fardhu. Tandai juz hanya bila benar-benar selesai.</p>`}
+ return h+`</div></div><p class="sm">Cicil saja: sekitar 4 halaman setelah tiap sholat fardhu. Tandai juz hanya bila benar-benar selesai.</p>`}
+const dc=id=>{const ck=id===ST.act?S.ck:(ST.ps[id].ck||{}),d=Math.max(1,Math.min(30,raw()));let n=0;for(let i=0;i<A.length;i++)if(ck[d+":"+i])n++;return n};
+function vFam(){const L=ids(),d=Math.max(1,Math.min(30,raw())),tx=`${S.n?S.n+": ":""}Hari ke-${d} Ramadhan, ${cnt(d)} dari ${nAct(d)} ibadah selesai. Beruntun ${streak().now} hari. Yuk saling menyemangati! (Ramadhan Planner, Rihlah Harian)`;
+ return `<div class="ph-h">Keluarga</div>`+L.map(id=>`<button class="pr${id===ST.act?" on":""}" onclick="sw('${id}')"><span class="chip s${id===ST.act?" a":""}" style="margin:0">${esc(pn(id).slice(0,1).toUpperCase())}</span><span style="flex:1;text-align:left"><b>${esc(pn(id))}${id===ST.act?" (aktif)":""}</b><small>${dc(id)} / ${nAct(d)} hari ini</small></span><span class="t" style="font-weight:700;font-size:13px">${id===ST.act?"Aktif":"Ganti"}</span></button>`).join("")+
+ `<input type="text" maxlength="24" placeholder="Nama profil aktif" aria-label="Nama profil aktif" value="${esc(S.n)}" onchange="S.n=this.value.trim();save();render()" style="margin-top:8px">
+ <button class="bt ok" style="background:var(--sg);color:var(--tl);border-color:var(--sg)" onclick="np()">+ Tambah profil</button>`+(L.length>1?`<button class="bt" onclick="rmp()">${S.rdp?"Ketuk sekali lagi untuk menghapus profil ini":"Hapus profil ini"}</button>`:"")+
+ `<p class="sm" style="margin-top:8px">Satu profil untuk satu orang, cocok bila HP dipakai bergantian dalam keluarga.</p>
+ <h3>Bagikan progres</h3><div class="bub">${esc(tx)}</div><a class="bt ok" href="https://wa.me/?text=${encodeURIComponent(tx)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+ <div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span>Cadangan data</span><button class="chip s" style="margin:0" onclick="bkp()">Unduh</button></div>
+ <div class="card" style="display:flex;justify-content:space-between;align-items:center"><span>Pengaturan dan pengingat</span><button class="chip s" style="margin:0" onclick="S.pt=S.tab;S.tab=5;save();render();scrollTo(0,0)">Buka</button></div>`}
 function vSet(){const m=S.msg?`<p class="sm o" role="status">${S.msg}</p>`:"";S.msg="";
  const ins=dp?`<button class="bt ok" onclick="inst()">Pasang aplikasi di layar utama</button>`:`<p class="sm">Android (Chrome): menu ⋮ lalu Tambahkan ke layar utama. iPhone (Safari): ikon Bagikan lalu Tambah ke Layar Utama.</p>`;
- return m+`<h3>Tanggal 1 Ramadhan</h3><input type="date" aria-label="Tanggal 1 Ramadhan" value="${S.start}" onchange="if(this.value){S.start=this.value;S.cur=Math.max(1,Math.min(30,raw()));save();render()}">
+ return m+`<button class="chip s" onclick="S.tab=S.pt||0;save();render();scrollTo(0,0)">‹ Kembali</button><h3>Tanggal 1 Ramadhan</h3><input type="date" aria-label="Tanggal 1 Ramadhan" value="${S.start}" onchange="if(this.value){S.start=this.value;S.cur=Math.max(1,Math.min(30,raw()));save();render()}">
  <p class="sm" style="margin-top:6px">Perkiraan 8 Februari 2027. Sesuaikan dengan ketetapan pemerintah atau Organisasi Kemasyarakatan Islam yang kamu ikuti.</p>
  <h3>Minimal ibadah per hari</h3><input type="number" inputmode="numeric" min="1" max="19" aria-label="Minimal ibadah per hari" value="${S.min}" onchange="S.min=Math.max(1,Math.min(19,+this.value||5));save();render()">
  <p class="sm" style="margin-top:6px">Sebuah hari dihitung beruntun bila jumlah ibadahnya mencapai angka ini.</p>
- <h3>Cadangan data</h3><p class="sm">Terakhir dicadangkan: ${S.bk||"belum pernah"}. Simpan cadangan secara berkala, terutama sebelum mengganti HP atau membersihkan data peramban.</p>
+ ${REMUI()}<h3>Cadangan data</h3><p class="sm">Terakhir dicadangkan: ${S.bk||"belum pernah"}. Simpan cadangan secara berkala, terutama sebelum mengganti HP atau membersihkan data peramban.</p>
  <button class="bt ok" onclick="bkp()">Unduh cadangan</button>
  <button class="bt ok" onclick="document.getElementById('imp').click()">Pulihkan dari file (menggantikan data sekarang)</button>
  <input id="imp" type="file" accept=".json,application/json" hidden onchange="imp(this)">
  <button class="bt" onclick="cpy()">Salin cadangan sebagai teks</button>
  <h3>Pasang di HP</h3>${ins}
  <h3>Bantuan dan privasi</h3>
- <details><summary>Cara memakai</summary><p class="sm">Di tab Hari Ini, ketuk ibadah yang sudah dikerjakan; pakai ‹ › untuk hari lain. Dashboard menampilkan progres dan status jalur. Tab Tilawah mencatat surah, ayat, dan juz.</p></details>
+ <details><summary>Cara memakai</summary><p class="sm">Di tab Hari Ini, ketuk ibadah yang sudah dikerjakan; pakai ‹ › untuk hari lain. Dashboard menampilkan progres dan status jalur. Tab Tilawah mencatat surah, ayat, dan juz; tab Jurnal untuk syukur dan muhasabah. Di Atur: profil keluarga dan pengingat.</p></details>
  <details><summary>Privasi dan hak penggunaan</summary><p class="sm">Catatan ibadahmu tidak dikirim ke server mana pun; semuanya tersimpan di peramban perangkat ini. Kode akses hanya dicek di perangkatmu. Untuk penggunaan pribadi dan keluarga. Dilarang membagikan ulang atau menjual kembali tanpa persetujuan. © Rihlah Harian.</p></details>
- <h3>Data</h3><button class="bt" onclick="rs()">${S.rst?"Ketuk sekali lagi untuk menghapus semua data":"Hapus semua data"}</button>`}
-const V=[vToday,vDash,vTil,vSet],N=["Hari ini","Dashboard","Tilawah","Atur"];
+ <h3>Data</h3><button class="bt" onclick="rs()">${S.rst?"Ketuk sekali lagi untuk menghapus data profil ini":"Hapus data profil ini"}</button>`}
+const REM=[["qiyam","Qiyamul Lail","03:00","Bangun, berwudhu, dan sholat malam."],["sahur","Sahur","03:30","Waktunya sahur. Jangan lupa niat puasa."],["dzp","Dzikir Pagi","05:15","Luangkan waktu untuk dzikir pagi."],["sdk","Sedekah Pagi","06:15","Mulai hari dengan sedekah, sekecil apa pun."],["dhuha","Sholat Dhuha","07:30","Sholat Dhuha, 2 rakaat atau lebih."],["til","Tilawah Al-Qur’an","09:00","Lanjutkan dari posisi terakhir. Boleh dicicil."],["buku","Baca buku atau kajian","13:30","Baca 10-15 menit atau dengarkan kajian."],["tak","Berbagi takjil","16:30","Siapkan takjil untuk dibagikan."],["dzs","Dzikir Petang","17:15","Waktunya dzikir petang."],["buka","Menjelang berbuka","17:45","Perbanyak doa menjelang berbuka."],["tar","Sholat Tarawih dan Witir","19:30","Waktunya tarawih dan witir."],["muh","Muhasabah dan syukur","21:30","Isi catatan syukur dan muhasabah hari ini."],["niat","Niat puasa besok","21:45","Niatkan puasa esok hari sebelum tidur."],["it","I’tikaf 10 malam terakhir","22:30","Perbanyak ibadah malam, carilah Lailatul Qadar.",21,10]].map(x=>({id:x[0],l:x[1],t:x[2],m:x[3],d:x[4]||1,n:x[5]||30}));
+const RM=()=>ST.rm||(ST.rm={on:{},t:{},nf:0});
+function REMUI(){const R=RM();return `<h3>Pengingat</h3><p class="sm">Alarm yang berbunyi saat aplikasi tertutup dipasang lewat kalender HP (tombol di bawah). Pengingat di dalam aplikasi hanya muncul saat aplikasi sedang terbuka.</p>
+ <div class="rm"><div style="flex:1">Ingatkan saat aplikasi terbuka</div><label class="sw"><input type="checkbox" ${R.nf?"checked":""} onchange="nf(this.checked)" aria-label="Ingatkan saat aplikasi terbuka"><span></span></label></div>`+
+ REM.map(x=>`<div class="rm"><label class="sw"><input type="checkbox" ${R.on[x.id]===false?"":"checked"} onchange="ro('${x.id}',this.checked)" aria-label="${x.l}"><span></span></label><div style="flex:1;min-width:0">${x.l}</div><input type="time" value="${R.t[x.id]||x.t}" onchange="rt('${x.id}',this.value)" aria-label="Jam ${x.l}"></div>`).join("")+
+ `<button class="bt ok" onclick="dli()">Unduh pengingat untuk kalender (.ics)</button><p class="sm" style="margin-top:6px">Hanya pengingat yang aktif ikut diunduh, dengan jam pilihanmu. Buka filenya untuk menambahkannya ke kalender HP.</p>`}
+function ro(id,v){RM().on[id]=v;save()}
+function rt(id,v){if(v){RM().t[id]=v;save()}}
+async function nf(on){const R=RM();R.nf=on?1:0;save();
+ if(on&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}
+ toast(on?(("Notification" in window&&Notification.permission==="granted")?"Pengingat aktif saat aplikasi terbuka.":"Pengingat tampil di dalam aplikasi. Notifikasi sistem belum diizinkan."):"Pengingat dalam aplikasi dimatikan.")}
+function toast(t){let e=document.getElementById("ts");if(!e){e=document.createElement("div");e.id="ts";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.className="show";clearTimeout(window.tt);window.tt=setTimeout(()=>{e.className=""},9000)}
+function alarm(x){toast(x.l+": "+x.m);try{if(window.Notification&&Notification.permission==="granted"){const o={body:x.m,icon:"icons/icon-192.png",tag:x.id};navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(x.l,o):new Notification(x.l,o)).catch(()=>{}):new Notification(x.l,o)}}catch(e){}}
+const fired={};
+function tick(){const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),r=raw(),R=RM();
+ if(!R.nf||r<1||r>30)return;
+ REM.forEach(x=>{if(R.on[x.id]===false||r<x.d)return;const k=n.toDateString()+x.id;if((R.t[x.id]||x.t)===hm&&!fired[k]){fired[k]=1;alarm(x)}})}
+function icsText(){const p=n=>String(n).padStart(2,"0"),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00",q=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,"),R=RM();
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rihlah Harian//Ramadhan Planner//ID","CALSCALE:GREGORIAN","X-WR-CALNAME:Ramadhan Planner"],st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+ REM.forEach(x=>{if(R.on[x.id]===false)return;const hm=(R.t[x.id]||x.t).split(":").map(Number),b=D0();b.setDate(b.getDate()+x.d-1);b.setHours(hm[0],hm[1],0,0);const e=new Date(b.getTime()+9e5);
+  L.push("BEGIN:VEVENT","UID:rp-"+x.id+"-"+f(b)+"@rihlahharian","DTSTAMP:"+st,"DTSTART:"+f(b),"DTEND:"+f(e),"RRULE:FREQ=DAILY;COUNT="+x.n,"SUMMARY:"+q(x.l),"DESCRIPTION:"+q(x.m),"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+q(x.l),"TRIGGER:PT0M","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n"}
+function dli(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([icsText()],{type:"text/calendar"}));a.download="pengingat-ramadhan-planner.ics";document.body.appendChild(a);a.click();a.remove();toast("File pengingat diunduh. Buka filenya untuk menambahkannya ke kalender HP.")}
+const V=[vToday,vDash,vTil,vJr,vFam,vSet],N=["Hari ini","Progres","Tilawah","Jurnal","Keluarga"];
 function render(){const y=scrollY;
- $.innerHTML=`<div class="hd"><div class="lg" aria-hidden="true">☾</div><div><b>Ramadhan Planner</b><small>Rihlah Harian</small></div></div>`+V[S.tab]()+`<nav class="nv">`+N.map((n,i)=>`<button class="${i===S.tab?"on":""}" onclick="S.tab=${i};S.rst=0;save();render();scrollTo(0,0)">${n}</button>`).join("")+`</nav>`;
+ $.innerHTML=`<div class="hd"><div class="lg" aria-hidden="true">☾</div><div style="flex:1"><b>Ramadhan Planner</b><small>Rihlah Harian</small></div><button class="chip s" style="margin:0" onclick="S.pt=S.tab===5?S.pt:S.tab;S.tab=5;save();render();scrollTo(0,0)" aria-label="Pengaturan">Atur</button></div>`+V[S.tab]()+`<nav class="nv">`+N.map((n,i)=>`<button class="${i===S.tab?"on":""}" onclick="S.tab=${i};S.rst=0;save();render();scrollTo(0,0)">${n}</button>`).join("")+`</nav>`;
  scrollTo(0,y)}
 const $=document.getElementById("app");
 function go(n){S.cur=Math.max(1,Math.min(30,S.cur+n));render()}
 function tg(d,i){const k=d+":"+i;if(S.ck[k])delete S.ck[k];else S.ck[k]=1;save();render()}
 function tj(k){if(S.juz[k])delete S.juz[k];else S.juz[k]=1;save();render()}
-function rs(){if(S.rst){S.ck={};S.juz={};S.sur="";S.ay="";S.rst=0}else S.rst=1;save();render()}
-const KD=typeof KODE!=="undefined"?KODE:[],UK="rihlah-akses-v1";
+function rs(){if(S.rst){S.ck={};S.juz={};S.sur="";S.ay="";S.jr={};S.rst=0}else S.rst=1;save();render()}
+const HELP=typeof KONTAK!=="undefined"?KONTAK:"",KD=typeof KODE!=="undefined"?KODE:[],UK="rihlah-akses-v1";
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const unlocked=()=>{try{return KD.includes(localStorage.getItem(UK))}catch(e){return false}};
-function gate(msg){$.innerHTML=`<div class="hd"><div class="lg" aria-hidden="true">☾</div><div><b>Ramadhan Planner</b><small>Rihlah Harian</small></div></div><h3>Masukkan kode akses</h3><p class="sm">Kode ada di pesan pembelianmu. Cukup dimasukkan sekali di perangkat ini.</p><input id="kd" placeholder="Contoh: RIHLAH-AB12-CD34" autocapitalize="characters" autocomplete="off" aria-label="Kode akses"><button class="bt ok" onclick="cek()">Buka aplikasi</button><p class="sm o" role="status">${msg||""}</p>`}
+function gate(msg){$.innerHTML=`<div class="gt"><picture><source srcset="icons/logo-white.png" media="(prefers-color-scheme: dark)"><img src="icons/logo-teal.png" alt="Rihlah Harian" width="150"></picture><div class="pf" style="font-size:30px;margin-top:56px">Selamat datang</div><p class="sm" style="margin:10px 0 24px;font-size:15px">Masukkan kode akses dari pesan pembelianmu.</p><input id="kd" class="kdi" placeholder="RIHLAH-AB12-CD34" autocapitalize="characters" autocomplete="off" aria-label="Kode akses"><button class="bt ok" style="margin-top:14px" onclick="cek()">Buka aplikasi</button><p class="sm o" role="status" style="margin-top:10px">${msg||""}</p><p class="sm">Kode cukup dimasukkan sekali di perangkat ini.</p>${HELP?`<a class="hl" href="${esc(HELP)}" target="_blank" rel="noopener">Butuh bantuan? Hubungi penjual</a>`:""}</div>`}
 async function cek(){const v=document.getElementById("kd").value.trim().toUpperCase().replace(/\s+/g,"");
  if(!KD.length)return gate("Kode akses belum disiapkan oleh penjual.");
  try{const x=await sha(v);if(KD.includes(x)){localStorage.setItem(UK,x);render()}else gate("Kode tidak cocok. Periksa lagi penulisannya.")}catch(e){gate("Peramban ini belum bisa mengecek kode. Coba Chrome atau Safari terbaru.")}}
-const snap=()=>JSON.stringify({app:"rihlah-ramadhan",v:1,start:S.start,min:S.min,ck:S.ck,juz:S.juz,sur:S.sur,ay:S.ay});
-function bkp(){const d=new Date().toISOString().slice(0,10),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="cadangan-ramadhan-planner-"+d+".json";document.body.appendChild(a);a.click();a.remove();S.bk=d;S.msg="Cadangan diunduh. Simpan filenya di tempat yang aman.";save();render()}
-function restore(t){try{const o=JSON.parse(t);if(o.app!=="rihlah-ramadhan"||typeof o.ck!=="object")throw 0;S.start=o.start||S.start;S.min=o.min||5;S.ck=o.ck;S.juz=o.juz||{};S.sur=o.sur||"";S.ay=o.ay||"";S.cur=Math.max(1,Math.min(30,raw()));S.msg="Data berhasil dipulihkan.";save();render()}catch(e){S.msg="File tidak dikenali. Pakai file cadangan dari aplikasi ini.";render()}}
+const snap=()=>{save();return JSON.stringify({app:"rihlah-ramadhan",v:2,st:ST})};
+function bkp(){const d=new Date().toISOString().slice(0,10),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="cadangan-ramadhan-planner-"+d+".json";document.body.appendChild(a);a.click();a.remove();S.bk=d;S.msg="Cadangan diunduh. Simpan filenya di tempat yang aman.";toast(S.msg);save();render()}
+function restore(t){try{const o=JSON.parse(t);if(o.app!=="rihlah-ramadhan")throw 0;
+ if(o.v===2&&o.st&&o.st.ps){ST=o.st;S.start=ST.start||S.start;S.bk=ST.bk;S.fl=ST.fl||0;load(ST.act in ST.ps?ST.act:Object.keys(ST.ps)[0])}
+ else if(o.ck&&typeof o.ck==="object"){Object.assign(S,{ck:o.ck,juz:o.juz||{},sur:o.sur||"",ay:o.ay||"",min:o.min||5,start:o.start||S.start})}
+ else throw 0;
+ S.tab=5;S.msg="Data berhasil dipulihkan.";save();render()}catch(e){S.msg="File tidak dikenali. Pakai file cadangan dari aplikasi ini.";render()}}
 function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(f)}
 function cpy(){navigator.clipboard.writeText(snap()).then(()=>{S.msg="Teks cadangan disalin. Tempel ke catatan untuk menyimpannya.";render()},()=>{S.msg="Gagal menyalin. Gunakan Unduh cadangan.";render()})}
-let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(S.tab===3)render()});
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(S.tab===5)render()});
 function inst(){if(dp){dp.prompt();dp=null;render()}}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+setInterval(tick,15000);
 unlocked()?render():gate();
 </script>
 </body>
